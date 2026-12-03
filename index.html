@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="privacy-policy" href="privacy.html">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>KAIJU-BLUE // DREAD ORGAN</title>
 <meta name="description" content="A dread organ and kaiju sound-design instrument. Play it, bounce it, share it.">
 <meta property="og:title" content="KAIJU-BLUE // DREAD ORGAN">
-<meta name="theme-color" content="#07080d"><meta name="kj-build" content="B17.2 · DEC 2">
+<meta name="theme-color" content="#07080d"><meta name="kj-build" content="B17.3 · DEC 2">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6v14l-11 6-11-6V9z' fill='none' stroke='%2306b6d4' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff3b6b'/%3E%3C/svg%3E">
 <style>
@@ -184,6 +186,8 @@ html.hdrag #scope{pointer-events:auto;cursor:ew-resize;touch-action:none}#app.pw
 @media (orientation:landscape) and (max-height:560px){#arr .ab{width:min(97vw,700px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start}#arr .ah{grid-column:1/-1}#arr .ag{grid-column:1;grid-row:2/span 6;grid-template-columns:auto 46px}#arr .mp{width:min(calc(100dvh - var(--arb,0px) - 90px),250px);min-width:170px}#arr .ab>:not(.ah):not(.ag){grid-column:2}#arr .ez .cl{min-height:0;width:36px}#arr .sk{width:40px;height:40px;margin:-20px 0 0 -20px}#arr .lb{margin:6px 0 3px}}
 
 /* B17.2 */.kg>p.tkh{grid-column:1/-1;margin:4px 2px;font-size:10px;line-height:1.5;color:var(--dm);text-align:center}
+
+/* B17.3 */a.chip{text-decoration:none;font-family:inherit}
 </style></head><body>
 <img class="bd" id="bd" alt=""><img id="scene" alt="" aria-hidden="true"><img class="hero" id="hero" alt="KAIJU"><div class="vg"></div><div id="fl"></div>
 <div id="app">
@@ -1022,7 +1026,7 @@ let huB=null,spb=null;const hdrag=()=>document.documentElement.classList.toggle(
  Stereo stems feed their own side; front and rear together split 0.8 / 0.6 (the front tilt the book recommends for ambience). SPACE crosses sides in the rears so they stay decorrelated from the fronts; MUSIC and SFX rears run 12 ms late so precedence keeps the image in front. A centre added to the sides is a -6 dB "shouldered" mid feed. Mono stems spread with equal power, front-weighted. The beast pans pairwise between the two active speakers around its bearing, never more than two at once (the Lucasfilm rule).
  LFE: the stem sends are summed, low-passed at 120 Hz (6th order, -48 dB by 300 Hz: the book asks for a steep LFE band limit) and scaled by the SUB energizer, from off to +10 dB in band; the 5.1 file carries it 10 dB down, as the standard expects, and the stereo fold plays it back at full weight.
  What you hear: STEREO (FIXED or ROAM) is a power fold of each stem's routing, the rear part tinted by the front-to-rear timbre dip of Fig. 6-1; ROAM 3D renders the rears as virtual speakers (HRTF at +/-110 degrees) for headphones; OUT 5.1 (offered only on a 6-channel output) plays the bed itself. The 5.1 print records the bed through the same master compression as the stereo program, applied as one linked gain, so all six channels move together. */
-const KJ_BUILD="B17.2 · DEC 2";try{console.info("KAIJU-BLUE // DREAD ORGAN · "+KJ_BUILD)}catch(_){}
+const KJ_BUILD="B17.3 · DEC 2";try{console.info("KAIJU-BLUE // DREAD ORGAN · "+KJ_BUILD)}catch(_){}
 const AR_SP=["L","R","C","LFE","LS","RS"],AR_5=["L","R","C","LS","RS"],AR_A={L:-30,R:30,C:0,LS:-110,RS:110},AR_RE={LS:1,RS:1},AR_TAU=.012,AR_K=.35,AR_N2=1/Math.sqrt(1+.35*.35),arPairOn=B=>((B.L||0)+(B.R||0)+(B.C||0))>1e-4&&((B.LS||0)+(B.RS||0))>1e-4,AR_F={L:[1,0],R:[0,1],C:[.7071,.7071],LS:[1,0],RS:[0,1]},
  AR_S=["MUS","BST","SFX","SPC"],AR_N={MUS:"MUSIC",BST:"BEAST",SFX:"SFX",SPC:"SPACE"},AR_C={MUS:"58,216,255",BST:"255,59,107",SFX:"255,176,46",SPC:"165,139,255"},AR_LC="182,255,59",
  AR_PRE={STAGE:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R LS RS",sub:"BST SFX"},WRAP:{MUS:"L R C LS RS",BST:"L R C LS RS",SFX:"L R C",SPC:"L R LS RS",sub:"MUS BST SFX"},FRONT:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R",sub:"BST SFX"}},
@@ -1428,7 +1432,7 @@ const slots=()=>{try{return JSON.parse(localStorage.getItem("kj_slots"))||[]}cat
  KB(cols.OUT[1],"MASTER",["vol","hp"]);
  {const q=pn(cols.OUT[1],"ACCESS");let ls={};try{ls=JSON.parse(localStorage.getItem("kj_a11y"))||{}}catch(_){}
  const sv=()=>{try{localStorage.setItem("kj_a11y",JSON.stringify(ls))}catch(_){}},ap=()=>{document.documentElement.classList.toggle("lt",!!ls.lt);CALM=RM||!!ls.calm;if(CALM){hero.style.transform="";hero.style.filter=""}};
- chip(q,"BIG TEXT",ls.lt,b=>{ls.lt=!ls.lt;b.classList.toggle("on",!!ls.lt);sv();ap()});chip(q,"CALM FX",ls.calm,b=>{ls.calm=!ls.calm;b.classList.toggle("on",!!ls.calm);sv();ap()});ap()}
+ chip(q,"BIG TEXT",ls.lt,b=>{ls.lt=!ls.lt;b.classList.toggle("on",!!ls.lt);sv();ap()});chip(q,"CALM FX",ls.calm,b=>{ls.calm=!ls.calm;b.classList.toggle("on",!!ls.calm);sv();ap()});{const pa=document.createElement("a");pa.className="chip";pa.href="privacy.html";pa.target="_blank";pa.rel="noopener";pa.textContent="PRIVACY";pa.setAttribute("aria-label","PRIVACY POLICY, OPENS IN A NEW TAB");q.appendChild(pa)}ap()}
  g=pn(cols.OUT[1],"PATCH");g.classList.add("g2","gs");const mb=chip(g,"SAVE",0,b=>{sm=!sm;b.classList.toggle("on",!!sm)});mb.style.borderColor="rgba(255,59,107,.7)";
  for(let i=0;i<6;i++)sb.push(chip(g,"SLOT "+(i+1),0,()=>{const a=slots();if(sm){a[i]=snap();try{localStorage.setItem("kj_slots",JSON.stringify(a))}catch(_){showErr("SAVE BLOCKED")}sm=0;mb.classList.remove("on")}else if(a[i])setP(a[i]);drawSl()}));drawSl();
  chip(g,"EXPORT",0,()=>dl(new Blob([JSON.stringify(trPack(snap()),null,1)],{type:"application/json"}),"kaiju-"+(pnm||"patch").toLowerCase().replace(/\W+/g,"-")+".json"));
