@@ -4,7 +4,7 @@
 <title>KAIJU-BLUE // DREAD ORGAN</title>
 <meta name="description" content="A dread organ and kaiju sound-design instrument. Play it, bounce it, share it.">
 <meta property="og:title" content="KAIJU-BLUE // DREAD ORGAN">
-<meta name="theme-color" content="#07080d"><meta name="kj-build" content="B17.1 · NOV 24">
+<meta name="theme-color" content="#07080d"><meta name="kj-build" content="B17.2 · DEC 2">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6v14l-11 6-11-6V9z' fill='none' stroke='%2306b6d4' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff3b6b'/%3E%3C/svg%3E">
 <style>
@@ -182,6 +182,8 @@ html.hdrag #scope{pointer-events:auto;cursor:ew-resize;touch-action:none}#app.pw
 #arr .rw.m{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
 #arr .rw .chip{padding:8px 2px;font-size:10px}
 @media (orientation:landscape) and (max-height:560px){#arr .ab{width:min(97vw,700px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start}#arr .ah{grid-column:1/-1}#arr .ag{grid-column:1;grid-row:2/span 6;grid-template-columns:auto 46px}#arr .mp{width:min(calc(100dvh - var(--arb,0px) - 90px),250px);min-width:170px}#arr .ab>:not(.ah):not(.ag){grid-column:2}#arr .ez .cl{min-height:0;width:36px}#arr .sk{width:40px;height:40px;margin:-20px 0 0 -20px}#arr .lb{margin:6px 0 3px}}
+
+/* B17.2 */.kg>p.tkh{grid-column:1/-1;margin:4px 2px;font-size:10px;line-height:1.5;color:var(--dm);text-align:center}
 </style></head><body>
 <img class="bd" id="bd" alt=""><img id="scene" alt="" aria-hidden="true"><img class="hero" id="hero" alt="KAIJU"><div class="vg"></div><div id="fl"></div>
 <div id="app">
@@ -1020,7 +1022,7 @@ let huB=null,spb=null;const hdrag=()=>document.documentElement.classList.toggle(
  Stereo stems feed their own side; front and rear together split 0.8 / 0.6 (the front tilt the book recommends for ambience). SPACE crosses sides in the rears so they stay decorrelated from the fronts; MUSIC and SFX rears run 12 ms late so precedence keeps the image in front. A centre added to the sides is a -6 dB "shouldered" mid feed. Mono stems spread with equal power, front-weighted. The beast pans pairwise between the two active speakers around its bearing, never more than two at once (the Lucasfilm rule).
  LFE: the stem sends are summed, low-passed at 120 Hz (6th order, -48 dB by 300 Hz: the book asks for a steep LFE band limit) and scaled by the SUB energizer, from off to +10 dB in band; the 5.1 file carries it 10 dB down, as the standard expects, and the stereo fold plays it back at full weight.
  What you hear: STEREO (FIXED or ROAM) is a power fold of each stem's routing, the rear part tinted by the front-to-rear timbre dip of Fig. 6-1; ROAM 3D renders the rears as virtual speakers (HRTF at +/-110 degrees) for headphones; OUT 5.1 (offered only on a 6-channel output) plays the bed itself. The 5.1 print records the bed through the same master compression as the stereo program, applied as one linked gain, so all six channels move together. */
-const KJ_BUILD="B17.0 · NOV 23";try{console.info("KAIJU-BLUE // DREAD ORGAN · "+KJ_BUILD)}catch(_){}
+const KJ_BUILD="B17.2 · DEC 2";try{console.info("KAIJU-BLUE // DREAD ORGAN · "+KJ_BUILD)}catch(_){}
 const AR_SP=["L","R","C","LFE","LS","RS"],AR_5=["L","R","C","LS","RS"],AR_A={L:-30,R:30,C:0,LS:-110,RS:110},AR_RE={LS:1,RS:1},AR_TAU=.012,AR_K=.35,AR_N2=1/Math.sqrt(1+.35*.35),arPairOn=B=>((B.L||0)+(B.R||0)+(B.C||0))>1e-4&&((B.LS||0)+(B.RS||0))>1e-4,AR_F={L:[1,0],R:[0,1],C:[.7071,.7071],LS:[1,0],RS:[0,1]},
  AR_S=["MUS","BST","SFX","SPC"],AR_N={MUS:"MUSIC",BST:"BEAST",SFX:"SFX",SPC:"SPACE"},AR_C={MUS:"58,216,255",BST:"255,59,107",SFX:"255,176,46",SPC:"165,139,255"},AR_LC="182,255,59",
  AR_PRE={STAGE:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R LS RS",sub:"BST SFX"},WRAP:{MUS:"L R C LS RS",BST:"L R C LS RS",SFX:"L R C",SPC:"L R LS RS",sub:"MUS BST SFX"},FRONT:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R",sub:"BST SFX"}},
@@ -1285,9 +1287,10 @@ const TS=(()=>{
   };
 })();
 const tsId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const tsPr=[];
+const tsPr=[],tsOld=[];
+function kbTkOld(a){tsOld.length=0;const now=new Set(takes.map(t=>t.n));a.filter(x=>x&&x.blob&&x.from==="kaiju"&&!/^HG_/i.test(String(x.name||""))&&!now.has(x.name)).slice(0,6).forEach(x=>tsOld.push({k:"EARLIER "+(x.k||"TAKE"),d:+x.sec||0,b:x.blob,n:String(x.name||"KJ_TAKE.wav")}))}
 const tsKeep=(t,sr,mo,nc,sc,tk,pnN)=>{try{TS.put({id:tsId("k"),from:"kaiju",parent:null,k:t.k,name:t.n,blob:t.b,sec:t.d,sr:sr,ch:mo===1?1:mo===2?6:Math.min(2,nc),scene:sc,take:tk,patch:pnN,t:Date.now()}).catch(()=>{})}catch(_){}};
-const tsPull=()=>{try{TS.list().then(a=>{tsPr.length=0;a.filter(x=>x.from==="ossuary"&&x.blob).slice(0,4).forEach(x=>tsPr.push({k:(x.k||"")+" OSS",d:x.sec,b:x.blob,n:x.name}));if(tkp)drawTakes()}).catch(()=>{})}catch(_){}};
+const tsPull=()=>{try{TS.list().then(a=>{tsPr.length=0;try{kbTkOld(a)}catch(_){}a.filter(x=>x.from==="ossuary"&&x.blob&&x.src!=="hearthgloam"&&!/^HG_/i.test(String(x.name||""))).slice(0,4).forEach(x=>tsPr.push({k:(x.k||"")+" OSS",d:x.sec,b:x.blob,n:x.name}));if(tkp)drawTakes()}).catch(()=>{})}catch(_){}};
 const FRAMED=(()=>{try{return window.self!==window.top}catch(_){return true}})();let svU=null,svT=0;
 const dl=(blob,name)=>{try{if(svU)URL.revokeObjectURL(svU);const u=svU=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
  if(FRAMED)svTray(u,name,blob.size);else{toast("DOWNLOADING "+name);setTimeout(()=>{if(svU===u){URL.revokeObjectURL(u);svU=null}},120000)}}catch(e){showErr("SAVE FAILED ("+(e&&e.name)+")")}};
@@ -1351,7 +1354,50 @@ function recFin(r){if(!r.ch[0].length)return;edge(r.ch,Math.floor(.008*r.sr),Mat
  mkWav(r.ch,r.sr,CFG.x.r||r.sr,mo,{kind:r.one?"ONESHOT":"TAKE",patch:pnN,scene:sc,take:tk,date:ds.getFullYear()+"-"+p2(ds.getMonth()+1)+"-"+p2(ds.getDate()),time:p2(ds.getHours())+":"+p2(ds.getMinutes())+":"+p2(ds.getSeconds()),sec:ds.getHours()*3600+ds.getMinutes()*60+ds.getSeconds()},{b:CFG.x.b,k:CFG.x.k}).then(o=>{takes.unshift({k,c:r.cap,n:"KAIJU_"+pnN+"_SC"+p2(sc)+"_T"+p2(tk)+"_"+(r.one?"OS":"TK")+"_"+o.sr/1000+"k"+(o.bt===32?"32f":o.bt)+(mo===1?"_MONO":mo===2?"_51":"")+".wav",b:o.b,d:r.t});tsKeep(takes[0],o.sr,mo,r.ch.length,sc,tk,pnN);let dr="";if(takes.length>4){let i=takes.length-1;for(let j=takes.length-1;j>0;j--)if(takes[j].sv){i=j;break}if(!takes[i].sv)dr=" · "+takes[i].k+" DROPPED UNSAVED";takes.splice(i,1)}drawTakes();toast("READY "+k+dr+o.msg)}).catch(()=>showErr("RENDER FAILED"))}
 
 function oneArm(){gvNS=0;lastHit=Math.max(lastHit,ac.currentTime);if(fm!==1){fm=1;apply()}if(armed){armed=false;bt.one.classList.remove("on");bt.one.textContent="ONESHOT";recStart(1)}}
-let tkp;const drawTakes=()=>{tkp.innerHTML="";PW.TAKES[0].hidden=!(takes.length||tsPr.length);takes.forEach(t=>chip(tkp,t.k+" "+t.d.toFixed(1)+"S"+(t.c?"*":""),0,()=>{t.sv=1;dl(t.b,t.n)}));tsPr.forEach(p=>chip(tkp,p.k+" "+p.d.toFixed(1)+"S",0,()=>dl(p.b,p.n)))};
+/* RINGTONE (shared by HEARTHGLOAM F40 and OSSUARY r21, same code in both): a take as a ringtone a phone takes as it is.
+   16-bit PCM WAV, 48 kHz, plain RIFF (no BWF or iXML chunks): 16-bit PCM WAV is on Android's list of supported media, where
+   32-bit float takes with metadata chunks are often not offered as ringtones. Mono stays mono; stereo stays stereo; surround
+   (3, 4, 5, 6 or 8 channels in WAV order) folds to stereo with centre and surrounds at -3 dB and the LFE left out (a phone
+   speaker cannot play it). Leading silence (under -60 dBFS) is trimmed, at most 3 s, keeping 10 ms before the sound; the first
+   30 s are kept, with a 1.5 s fade when the take is longer; the peak is set to -1 dBFS (at most +24 dB of gain, never over
+   -1 dBFS); TPDF dither to 16 bits. Throws on a silent take. Returns { blob, sec, ch, db }. */
+async function ringMake(blob){
+  const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!OC) throw new Error('this browser cannot decode audio here');
+  const SR=48000, ab=await blob.arrayBuffer();
+  const buf=await new Promise((res,rej)=>{ const c=new OC(1,1,SR); try{ const p=c.decodeAudioData(ab,res,rej); if(p&&p.catch) p.catch(rej); }catch(e){ rej(e); } });
+  const nc=buf.numberOfChannels, n=buf.length, ch=[]; for(let c=0;c<nc;c++) ch.push(buf.getChannelData(c));
+  const K=Math.SQRT1_2, MAP={3:'LRX',4:'LRlr',5:'LRXlr',6:'LRCXlr',8:'LRCXlrlr'}[nc];
+  let out;
+  if(nc===1) out=[Float32Array.from(ch[0])];
+  else if(nc===2||!MAP) out=[Float32Array.from(ch[0]),Float32Array.from(ch[1])];
+  else{ const L=new Float32Array(n), R=new Float32Array(n);
+    for(let c=0;c<nc;c++){ const k=MAP[c], gl=k==='L'?1:(k==='C'||k==='l')?K:0, gr=k==='R'?1:(k==='C'||k==='r')?K:0; if(!gl&&!gr) continue; const x=ch[c]; for(let i=0;i<n;i++){ L[i]+=x[i]*gl; R[i]+=x[i]*gr; } }
+    out=[L,R]; }
+  const TH=0.001; let on=n; for(let i=0;i<n&&on===n;i++) for(const x of out) if(x[i]>TH||x[i]<-TH){ on=i; break; }
+  if(on===n) throw new Error('the take is silent');
+  const s0=Math.max(0,Math.min(on,3*SR)-Math.round(0.01*SR)), cut=n-s0>30*SR, len=cut?30*SR:n-s0;
+  const fi=Math.min(Math.round(0.01*SR),len>>2), fo=Math.min(Math.round((cut?1.5:0.02)*SR),len>>1);
+  let pk=0; const seg=out.map(x=>{ const y=x.subarray(s0,s0+len).slice(); for(let i=0;i<fi;i++) y[i]*=i/fi; for(let i=0;i<fo;i++) y[len-1-i]*=i/fo; for(let i=0;i<len;i++){ const a=y[i]<0?-y[i]:y[i]; if(a>pk) pk=a; } return y; });
+  if(!(pk>1e-6)) throw new Error('the take is silent');
+  const g=Math.min(Math.pow(10,24/20),Math.pow(10,-1/20)/pk), C=seg.length, ab2=new ArrayBuffer(44+len*C*2), v=new DataView(ab2);
+  const w=(o,t)=>{ for(let i=0;i<4;i++) v.setUint8(o+i,t.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4,36+len*C*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,C,true);
+  v.setUint32(24,SR,true); v.setUint32(28,SR*C*2,true); v.setUint16(32,C*2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,len*C*2,true);
+  let o=44; for(let i=0;i<len;i++) for(let c=0;c<C;c++){ let q=Math.round(seg[c][i]*g*32767+(Math.random()-Math.random())); if(q>32767) q=32767; else if(q<-32768) q=-32768; v.setInt16(o,q,true); o+=2; }
+  return { blob:new Blob([ab2],{type:'audio/wav'}), sec:len/SR, ch:C, db:20*Math.log10(g) };
+}
+
+/* B17.2: a take's choices, SAVE WAV or RINGTONE (dialog wears #trm's look) */
+function kbTkSave(b,name,saved){if(document.getElementById("trm"))return;const o=document.createElement("div");o.id="trm";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","trmh");
+ const bx=document.createElement("div"),h=document.createElement("b"),q=document.createElement("div"),r=document.createElement("div"),c=document.createElement("button"),g=document.createElement("button"),w=document.createElement("button");
+ h.id="trmh";h.textContent="TAKE · "+name;h.style.overflowWrap="anywhere";q.textContent="SAVE WAV KEEPS THE TAKE EXACTLY AS RECORDED. RINGTONE MAKES A 16-BIT WAV A PHONE ACCEPTS: UP TO 30 S, LOUD BUT NEVER OVER -1 DBFS, SURROUND FOLDED TO STEREO.";
+ r.className="bt";r.style.gridTemplateColumns="1fr 1fr 1fr";c.type=g.type=w.type="button";c.textContent="CANCEL";g.textContent="RINGTONE";w.textContent="SAVE WAV";
+ const end=()=>{removeEventListener("keydown",esc,true);o.remove()},esc=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();end()}};
+ c.onclick=end;o.addEventListener("pointerdown",e=>{if(e.target===o)end()});addEventListener("keydown",esc,true);
+ w.onclick=()=>{dl(b,name);if(saved)saved();end()};
+ g.onclick=()=>{g.disabled=true;g.textContent="MAKING…";ringMake(b).then(x=>{dl(x.blob,name.replace(/\.wav$/i,"")+"_RINGTONE.wav");toast("RINGTONE · "+x.sec.toFixed(1)+" S · 16-BIT WAV");end()}).catch(e=>{g.disabled=false;g.textContent="RINGTONE";toast("COULD NOT MAKE THE RINGTONE · "+String(e&&e.message||e).toUpperCase().slice(0,60))})};
+ r.append(c,g,w);bx.append(h,q,r);o.appendChild(bx);document.body.appendChild(o);setTimeout(()=>{try{c.focus()}catch(_){}},30)}
+let tkp;const drawTakes=()=>{tkp.innerHTML="";PW.TAKES[0].hidden=false;if(!(takes.length||tsOld.length||tsPr.length)){const p=document.createElement("p");p.className="tkh";p.textContent="NO TAKES YET · REC, THEN TAP A TAKE TO SAVE IT OR MAKE A RINGTONE";tkp.appendChild(p);return}takes.forEach(t=>chip(tkp,t.k+" "+t.d.toFixed(1)+"S"+(t.c?"*":""),0,()=>kbTkSave(t.b,t.n,()=>{t.sv=1})));tsOld.forEach(p=>chip(tkp,p.k+" "+p.d.toFixed(1)+"S",0,()=>kbTkSave(p.b,p.n)));tsPr.forEach(p=>chip(tkp,p.k+" "+p.d.toFixed(1)+"S",0,()=>kbTkSave(p.b,p.n)))};
 const slots=()=>{try{return JSON.parse(localStorage.getItem("kj_slots"))||[]}catch(_){return[]}};let sm=0;const sb=[];const drawSl=()=>{const a=slots();sb.forEach((b,i)=>b.classList.toggle("on",!!a[i]))};
 {let g=pn(cols.OUT[0],"BOUNCE");g.classList.add("g2");bt.rec=chip(g,"REC",0,()=>rec?recStop():recStart(0));
  bt.one=chip(g,"ONESHOT",0,b=>{armed=!armed;b.classList.toggle("on",armed);b.textContent=armed?"ARMED":"ONESHOT"});
@@ -1378,7 +1424,7 @@ const slots=()=>{try{return JSON.parse(localStorage.getItem("kj_slots"))||[]}cat
  suUI=()=>{const x=CFG.x;if(xB)xB.textContent=xLab();rB.textContent="RATE "+xRate(x.r);dB.textContent="DEPTH "+(x.b===32?"32F":x.b);kB.textContent="PEAK "+XK[x.k];eR.textContent="ENGINE "+ENG_R[erI()][0];eB.textContent="BUFFER "+ENG_B[ebI()][0];oB.textContent="OUT "+(CFG.sink?CFG.sinkN||"DEVICE":"DEFAULT");iB.textContent=engInfo();vis(aB,engPend())};
  suToggle=()=>{const w=PW.SETUP[0];w.hidden=!w.hidden;CFG.so=w.hidden?0:1;cfgSave();suUI();toast(w.hidden?"SETUP CLOSED":"SETUP: EXPORT AND ENGINE")};suUI()}
  g=pn(cols.OUT[0],"MONSTER");chip(g,"PREV",0,()=>pstep(-1)).setAttribute("aria-label","PREVIOUS STOCK PRESET");chip(g,"NEXT",0,()=>pstep(1)).setAttribute("aria-label","NEXT STOCK PRESET");chip(g,"RANDOM",0,()=>go(0)).setAttribute("aria-label","RANDOM KAIJU");chip(g,"DEFAULT",0,toDefault).setAttribute("aria-label","DEFAULT PATCH AND KAIJU");chip(g,"UNDO",0,()=>undo());{const mb=chip(g,"HIT "+HIMN[HIM],HIM>0,()=>{HIM=(HIM+1)%3;mb.textContent="HIT "+HIMN[HIM];mb.classList.toggle("on",HIM>0);try{localStorage.setItem("kj_him",HIM)}catch(_){}hcache.clear();hcrx.clear();hGen++;if(HIM&&ready)hPre();toast(["HIT SYNTH: EVERY HIT IS BUILT AT ITS PITCH","HIT TAPE: ONE TAKE, SPEED AND PITCH MOVE TOGETHER","HIT CRUNCH: 26K 12-BIT TAKE, NO INTERPOLATION"][HIM])});mb.setAttribute("aria-label","HIT PITCH MODE")}
- tkp=pn(cols.OUT[0],"TAKES");PW.TAKES[0].hidden=true;try{TS.on(tsPull);tsPull()}catch(_){}
+ tkp=pn(cols.OUT[0],"TAKES");drawTakes();try{TS.on(tsPull);tsPull()}catch(_){}
  KB(cols.OUT[1],"MASTER",["vol","hp"]);
  {const q=pn(cols.OUT[1],"ACCESS");let ls={};try{ls=JSON.parse(localStorage.getItem("kj_a11y"))||{}}catch(_){}
  const sv=()=>{try{localStorage.setItem("kj_a11y",JSON.stringify(ls))}catch(_){}},ap=()=>{document.documentElement.classList.toggle("lt",!!ls.lt);CALM=RM||!!ls.calm;if(CALM){hero.style.transform="";hero.style.filter=""}};
@@ -1605,7 +1651,7 @@ function scope(){const now=performance.now(),dt=Math.min(48,now-(lastSc||now));l
 let SCMS=LITE?64:0;(function lp(){requestAnimationFrame(lp);if(document.hidden)return;const t=performance.now();if(t-lastSc<SCMS)return;scope()})();
 
 /* RAILS (phones): each FX column shows ONE dial set at a time. The header's arrows step through that column's sets (vertical slide); its title shrinks the rail to a sliver and back. Set and shrink state are remembered. Bigger screens never see any of it: the header is hidden there and every set stays on show. */
-const RAIL={FX:1};
+const RAIL={FX:1,OUT:1};
 function railW(){const t=TBN.find((_,k)=>tbs[k].classList.contains("on"));[0,1].forEach(x=>$("#app").style.setProperty(x?"--swr":"--swl",RAIL[t]&&cols[t][x].classList.contains("mini")?"0px":""))}
 function rails(){let st={};try{st=JSON.parse(localStorage.getItem("kj_rails"))||{}}catch(_){}
  const sv=()=>{try{localStorage.setItem("kj_rails",JSON.stringify(st))}catch(_){}},nmOf=w=>Object.keys(PW).find(k=>PW[k][0]===w)||"",
